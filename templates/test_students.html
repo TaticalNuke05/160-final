@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students for test</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+    <div class="nav-title">Exam Platform</div>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('register') }}">Register</a>
+        <a href="{{ url_for('accounts_page') }}">Accounts</a>
+        <a href="{{ url_for('tests_page') }}">Tests</a>
+        <a href="{{ url_for('take_test_select') }}">Take Test</a>
+        <a href="{{ url_for('tests_summary') }}">Summary</a>
+    </nav>
+</div>
+    <h1>Students who took: {{ test.name }}</h1>
+
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Student</th><th>Marks</th><th>Graded by</th>
+        </tr>
+        {% for r in rows %}
+        <tr>
+            <td>{{ r.student.name }}</td>
+            <td>{{ r.marks if r.marks is not none else 'Not graded' }}</td>
+            <td>{{ r.grader.name if r.grader else '-' }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p><a href="/tests_summary">Back to summary</a></p>
+</body>
+</html>

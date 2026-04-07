@@ -1,0 +1,148 @@
+
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #fdf5e6; /* cream */
+    font-family: Arial, sans-serif;
+    color: #2b2140; /* dark purple-ish */
+}
+
+a {
+    color: #5b2c83;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #7a3fb0;
+}
+
+
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #5b2c83; /* purple */
+    padding: 12px 20px;
+    color: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.nav-title {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.navbar nav a {
+    color: #fbefff;
+    margin-left: 15px;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+
+.navbar nav a:hover {
+    background: #7a3fb0;
+}
+
+
+
+.content {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 15px 40px;
+}
+
+
+
+.card {
+    background: #fffaf0;
+    border: 1px solid #e2d3b8;
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin: 15px 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.card label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.card input[type="text"],
+.card select,
+.card textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    border-radius: 4px;
+    border: 1px solid #c9b8e6;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+}
+
+.card textarea {
+    resize: vertical;
+}
+
+
+
+button,
+input[type="submit"],
+.button {
+    display: inline-block;
+    margin-top: 15px;
+    background: #5b2c83;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+button:hover,
+input[type="submit"]:hover,
+.button:hover {
+    background: #7a3fb0;
+}
+
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: #fffaf0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.table th,
+.table td {
+    border: 1px solid #e2d3b8;
+    padding: 8px 10px;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.table th {
+    background: #f0e0ff;
+    color: #3a2758;
+}
+
+
+.filters {
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.filters div {
+    min-width: 160px;
+}

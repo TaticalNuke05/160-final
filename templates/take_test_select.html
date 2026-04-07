@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select test</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+    <div class="nav-title">Exam Platform</div>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('register') }}">Register</a>
+        <a href="{{ url_for('accounts_page') }}">Accounts</a>
+        <a href="{{ url_for('tests_page') }}">Tests</a>
+        <a href="{{ url_for('take_test_select') }}">Take Test</a>
+        <a href="{{ url_for('tests_summary') }}">Summary</a>
+    </nav>
+</div>
+    
+    <h1>Select a test to take</h1>
+
+    <ul>
+        {% for t in tests %}
+        <li>
+            {{ t.name }} -
+            <a href="/take_test/{{ t.id }}">Take this test</a>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <p><a href="/">Back to home</a></p>
+</body>
+</html>

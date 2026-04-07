@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Accounts</title>
+</head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<body>
+    <div class="navbar">
+    <div class="nav-title">Exam Platform</div>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('register') }}">Register</a>
+        <a href="{{ url_for('accounts_page') }}">Accounts</a>
+        <a href="{{ url_for('tests_page') }}">Tests</a>
+        <a href="{{ url_for('take_test_select') }}">Take Test</a>
+        <a href="{{ url_for('tests_summary') }}">Summary</a>
+    </nav>
+</div>
+    <h1>All accounts</h1>
+
+    <form method="get">
+        <label>Filter by type:</label>
+        <select name="type">
+            <option value="">All</option>
+            <option value="teacher">Teacher</option>
+            <option value="student">Student</option>
+        </select>
+
+        <label>Sort by:</label>
+        <select name="sort">
+            <option value="">None</option>
+            <option value="name">Name</option>
+            <option value="date">Date</option>
+        </select>
+
+        <button type="submit">Apply</button>
+    </form>
+
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>ID</th><th>Name</th><th>Type</th>
+        </tr>
+        {% for a in accounts %}
+        <tr>
+            <td>{{ a.id }}</td>
+            <td>{{ a.name }}</td>
+            <td>{{ a.type }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p><a href="/">Back to home</a></p>
+</body>
+</html>

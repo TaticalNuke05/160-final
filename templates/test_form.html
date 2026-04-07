@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% if mode == 'create' %}Create test{% else %}Edit test{% endif %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+    <div class="nav-title">Exam Platform</div>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('register') }}">Register</a>
+        <a href="{{ url_for('accounts_page') }}">Accounts</a>
+        <a href="{{ url_for('tests_page') }}">Tests</a>
+        <a href="{{ url_for('take_test_select') }}">Take Test</a>
+        <a href="{{ url_for('tests_summary') }}">Summary</a>
+    </nav>
+</div>
+    <h1>{% if mode == 'create' %}Create test{% else %}Edit test{% endif %}</h1>
+
+    <form method="post">
+        <label>Test name:</label><br>
+        <input type="text" name="name" required
+               value="{% if test %}{{ test.name }}{% endif %}"><br><br>
+
+        <label>Teacher:</label><br>
+        <select name="teacher_id">
+            {% for t in teachers %}
+            <option value="{{ t.id }}"
+                {% if test and t.id == test.teacher_id %}selected{% endif %}>
+                {{ t.name }}
+            </option>
+            {% endfor %}
+        </select><br><br>
+
+        <label>Questions (one per line):</label><br>
+        <textarea name="questions" rows="8" cols="50">{% if test %}{{ test.questions|join('\n') }}{% endif %}</textarea><br><br>
+
+        <button type="submit">Save</button>
+    </form>
+
+    <p><a href="/tests">Back to tests</a></p>
+</body>
+</html>

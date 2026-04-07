@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Grade test</title>
+</head>
+<body>
+    <div class="navbar">
+    <div class="nav-title">Exam Platform</div>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('register') }}">Register</a>
+        <a href="{{ url_for('accounts_page') }}">Accounts</a>
+        <a href="{{ url_for('tests_page') }}">Tests</a>
+        <a href="{{ url_for('take_test_select') }}">Take Test</a>
+        <a href="{{ url_for('tests_summary') }}">Summary</a>
+    </nav>
+</div>
+    <h1>Grade test: {{ test.name }}</h1>
+    <h2>Student: {{ student.name }}</h2>
+
+    <form method="post">
+        <label>Marks:</label><br>
+        <input type="text" name="marks" value="{{ response.marks or '' }}"><br><br>
+
+        <label>Graded by (teacher):</label><br>
+        <select name="teacher_id">
+            {% for t in teachers %}
+            <option value="{{ t.id }}"
+                {% if response.graded_by == t.id %}selected{% endif %}>
+                {{ t.name }}
+            </option>
+            {% endfor %}
+        </select><br><br>
+
+        <button type="submit">Save</button>
+    </form>
+
+    <p><a href="/tests/{{ test.id }}/responses">Back to responses</a></p>
+</body>
+</html>
